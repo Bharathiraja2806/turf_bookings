@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ turf.name }}</h3>
+<p>{{ turf.location }}</p>
+<p>{{ turf.description }}</p>
+<p><strong>₹{{ turf.price_per_hour }}</strong> / hour</p>
+
+<form method="post" class="row g-3 mb-3">
+  <div class="col-auto">
+    <label>Select Date</label>
+    <input type="date" name="date" class="form-control" required>
+  </div>
+  <div class="col-auto align-self-end">
+    <button class="btn btn-primary">Show Slots</button>
+  </div>
+</form>
+
+{% if selected_date %}
+<h5>Slots for {{ selected_date }}</h5>
+<ul class="list-group">
+  {% for s in slots %}
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    {{ s.start_time.strftime("%H:%M") }} - {{ s.end_time.strftime("%H:%M") }}
+    {% if s.is_booked %}
+    <span class="badge text-bg-secondary">Booked</span>
+    {% else %}
+    <a href="{{ url_for('book', slot_id=s.id) }}" class="btn btn-sm btn-success">Book</a>
+    {% endif %}
+  </li>
+  {% else %}
+  <li class="list-group-item">No slots found for this date.</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

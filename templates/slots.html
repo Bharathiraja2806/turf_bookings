@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Manage Slots</h3>
+
+<form method="get" class="row mb-3">
+  <div class="col-md-4">
+    <label>Select Turf</label>
+    <select name="turf_id" class="form-select" required>
+      <option value="">Select...</option>
+      {% for t in turfs %}
+      <option value="{{ t.id }}" {% if t.id == selected_turf_id %}selected{% endif %}>
+        {{ t.name }} - {{ t.location }}
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-3 mt-4">
+    <button class="btn btn-primary">View Slots</button>
+  </div>
+</form>
+
+{% if slots %}
+<table class="table table-bordered table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Status</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for s in slots %}
+    <tr>
+      <td>{{ s.id }}</td>
+      <td>{{ s.date }}</td>
+      <td>{{ s.start_time.strftime("%H:%M") }} - {{ s.end_time.strftime("%H:%M") }}</td>
+      <td>
+        {% if s.is_booked %}
+        <span class="badge bg-secondary">Booked</span>
+        {% else %}
+        <span class="badge bg-success">Available</span>
+        {% endif %}
+      </td>
+      <td>
+        {% if not s.is_booked %}
+        <a href="{{ url_for('delete_slot', slot_id=s.id) }}"
+           onclick="return confirm('Delete this slot?')"
+           class="btn btn-sm btn-danger">Delete</a>
+        {% else %}
+        <small class="text-muted">Cannot delete</small>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% elif selected_turf_id %}
+<div class="alert alert-info">No slots found for this turf.</div>
+{% endif %}
+
+{% endblock %}

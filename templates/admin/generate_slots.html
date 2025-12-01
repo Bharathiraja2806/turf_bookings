@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Generate Slots for Turf</h3>
+
+<form method="post" class="mt-3">
+
+  <div class="mb-3">
+    <label>Select Turf</label>
+    <select name="turf_id" class="form-select" required>
+      <option value="">Select...</option>
+      {% for t in turfs %}
+      <option value="{{ t.id }}">{{ t.name }} ({{ t.location }})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label>Start Date</label>
+      <input type="date" name="start_date" class="form-control" required>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label>End Date</label>
+      <input type="date" name="end_date" class="form-control" required>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label>Start Hour (0-23)</label>
+      <input type="number" name="start_hour" class="form-control" min="0" max="23" required>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label>End Hour (0-23)</label>
+      <input type="number" name="end_hour" class="form-control" min="0" max="23" required>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label>Slot Duration (minutes)</label>
+      <input type="number" name="slot_minutes" class="form-control" min="15" max="240" required>
+    </div>
+  </div>
+
+  <button class="btn btn-success">Generate Slots</button>
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Cancel</a>
+</form>
+
+{% endblock %}

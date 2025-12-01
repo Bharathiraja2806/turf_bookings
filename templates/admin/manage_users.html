@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>User Role Management</h3>
+
+<table class="table table-bordered table-striped mt-4">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.name }}</td>
+      <td>{{ u.email }}</td>
+
+      <td>
+        {% if u.is_admin %}
+        <span class="badge bg-success">Admin</span>
+        {% else %}
+        <span class="badge bg-secondary">User</span>
+        {% endif %}
+      </td>
+
+      <td>
+        {% if u.id == user.id %}
+          <span class="text-muted">You cannot modify yourself</span>
+        
+        {% elif u.is_admin %}
+          <!-- Demote Button -->
+          <a href="{{ url_for('demote_user', user_id=u.id) }}"
+             onclick="return confirm('Demote this admin to user?')"
+             class="btn btn-sm btn-warning">
+             Demote
+          </a>
+
+        {% else %}
+          <!-- Promote Button -->
+          <a href="{{ url_for('promote_user', user_id=u.id) }}"
+             onclick="return confirm('Promote this user to admin?')"
+             class="btn btn-sm btn-primary">
+             Promote
+          </a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

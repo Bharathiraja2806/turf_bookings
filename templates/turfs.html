@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">Find Your Turf</h3>
+
+<!-- Filter Form -->
+<form method="get" class="row g-3 mb-4">
+
+  <!-- Search Bar -->
+  <div class="col-md-4">
+    <input
+      type="text"
+      name="search"
+      value="{{ selected_search }}"
+      placeholder="Search by turf name..."
+      class="form-control"
+    >
+  </div>
+
+  <!-- Location Filter -->
+  <div class="col-md-3">
+    <select name="location" class="form-select">
+      <option value="">All Locations</option>
+      {% for loc in locations %}
+      <option value="{{ loc }}" {% if selected_location == loc %}selected{% endif %}>
+        {{ loc }}
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <!-- Price Sorting -->
+  <div class="col-md-3">
+    <select name="sort" class="form-select">
+      <option value="">Sort by Price</option>
+      <option value="low" {% if selected_sort == "low" %}selected{% endif %}>Low → High</option>
+      <option value="high" {% if selected_sort == "high" %}selected{% endif %}>High → Low</option>
+    </select>
+  </div>
+
+  <div class="col-md-2">
+    <button class="btn btn-primary w-100">Filter</button>
+  </div>
+</form>
+
+<!-- Turf Cards -->
+<div class="row">
+  {% if turfs %}
+    {% for turf in turfs %}
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+
+        {% if turf.image_url %}
+        <img src="{{ turf.image_url }}" class="card-img-top" style="height:200px; object-fit:cover;">
+        {% else %}
+        <img src="/static/default_turf.jpg" class="card-img-top" style="height:200px; object-fit:cover;">
+        {% endif %}
+
+        <div class="card-body">
+          <h5 class="card-title">{{ turf.name }}</h5>
+          <p class="card-text text-muted">{{ turf.location }}</p>
+          <p><strong>₹{{ turf.price_per_hour }}</strong> / hour</p>
+
+          <a href="{{ url_for('turf_detail', turf_id=turf.id) }}" class="btn btn-primary w-100">
+            View & Book
+          </a>
+        </div>
+
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="col-12">
+      <div class="alert alert-info">No turfs found matching your filters.</div>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

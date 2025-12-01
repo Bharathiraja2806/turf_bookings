@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Admin Dashboard</h3>
+<div class="row">
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Total Users</h5>
+        <p class="display-6">{{ total_users }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Total Turfs</h5>
+        <p class="display-6">{{ total_turfs }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Total Bookings</h5>
+        <p class="display-6">{{ total_bookings }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="{{ url_for('admin_turfs') }}" class="btn btn-primary">Manage Turfs</a>
+<a href="{{ url_for('generate_slots') }}" class="btn btn-secondary">Generate Slots</a>
+<a href="{{ url_for('admin_bookings') }}" class="btn btn-info">View Bookings</a>
+<a href="{{ url_for('manage_slots') }}" class="btn btn-dark">Manage Slots</a>
+<a href="{{ url_for('manage_users') }}" class="btn btn-warning">Manage Users</a>
+{% endblock %}

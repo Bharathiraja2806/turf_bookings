@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Edit Turf</h3>
+
+<form method="post" class="mt-3">
+  <div class="mb-3">
+    <label>Turf Name</label>
+    <input type="text" name="name" value="{{ turf.name }}" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Location</label>
+    <input type="text" name="location" value="{{ turf.location }}" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Price per Hour (₹)</label>
+    <input type="number" name="price" value="{{ turf.price_per_hour }}" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Description</label>
+    <textarea name="description" rows="3" class="form-control">{{ turf.description }}</textarea>
+  </div>
+
+  <div class="mb-3">
+    <label>Image URL</label>
+    <input type="text" name="image_url" value="{{ turf.image_url }}" class="form-control">
+  </div>
+
+  <button class="btn btn-primary">Update Turf</button>
+  <a href="{{ url_for('admin_turfs') }}" class="btn btn-secondary">Cancel</a>
+</form>
+
+{% endblock %}

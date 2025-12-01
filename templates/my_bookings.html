@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% set now = datetime.utcnow() %}
+
+<h3>My Bookings</h3>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Turf</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Amount</th>
+      <th>Status</th>
+      <th>Booked On</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for b in bookings %}
+    <tr>
+      <td>{{ b.turf.name }}</td>
+      <td>{{ b.slot.date }}</td>
+      <td>{{ b.slot.start_time.strftime("%H:%M") }} - {{ b.slot.end_time.strftime("%H:%M") }}</td>
+      <td>₹{{ b.amount }}</td>
+      <td>{{ b.payment_status }}</td>
+      <td>{{ b.booked_on.strftime("%Y-%m-%d %H:%M") }}</td>
+
+      <td>
+        {# Convert slot date+time into a full datetime #}
+        {% set slot_dt = datetime.combine(b.slot.date, b.slot.start_time) %}
+
+        {% if slot_dt > now %}
+          <a href="{{ url_for('cancel_booking', booking_id=b.id) }}"
+             onclick="return confirm('Cancel this booking?')"
+             class="btn btn-sm btn-danger">Cancel</a>
+        {% else %}
+          <span class="text-muted">Not Allowed</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">No bookings yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}
